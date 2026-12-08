@@ -18,7 +18,7 @@ import java.io.Serializable;
  */
 @Data
 @TableName("dm_alarm_link")
-public class DmAlarmLink extends DeviceBaseEntity {
+public class DmAlarmLink {
     private static final long serialVersionUID = 1L;
 
     /** 主键（库表无默认值，插入前由 Service 生成雪花 ID） */

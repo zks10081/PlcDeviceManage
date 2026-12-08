@@ -10,6 +10,7 @@ import com.dm.user.domain.vo.DmUserQueryCriteria;
 import com.dm.user.mapper.DmUserMapper;
 import com.dm.user.service.IDmUserService;
 import com.dm.utils.HttpUtils;
+import com.google.gson.Gson;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -82,7 +83,8 @@ public class DmUserServiceImpl extends ServiceImpl<DmUserMapper, DmUser> impleme
             if (page.getRecords() == null || page.getRecords().isEmpty()) {
                 break;
             }
-            userList.addAll(page.getRecords());
+            List<DmUser> records = page.getRecords();
+            userList.addAll(records);
             // 本次未查完，则增加页数再查询一次
             gt = DataUtil.gt(new BigDecimal(page.getTotal()),
                     new BigDecimal(size).multiply(new BigDecimal(current)));

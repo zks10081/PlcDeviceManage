@@ -324,13 +324,23 @@ export default {
       this.applyUserCategory()
     },
     applyUserCategory() {
+      // 左侧只显示当前分类的候选用户
       const list = (this.userOptionsByType[this.userCategory] || []).slice()
       const seen = new Set(list.map(item => item.key))
+      // 建立 key -> label 映射（覆盖所有分类），让已选用户显示友好名称
+      const labelMap = {}
+      this.userCategories.forEach(type => {
+        (this.userOptionsByType[type] || []).forEach(item => {
+          labelMap[item.key] = item.label
+        })
+      })
+      // el-transfer 右侧只显示 data 中存在的项：必须把所有已选用户（含其他分类）都补进 data，
+      // 否则切换分类后，其他分类的已选用户虽在 selectedUsers 中，却不会显示在右侧列表。
       this.selectedUsers.forEach(key => {
-        const type = this.userTypeMap[key]
-        if ((!type || type === this.userCategory) && !seen.has(key)) {
-          list.push({ key: key, label: key })
-          seen.add(key)
+        const k = String(key)
+        if (!seen.has(k)) {
+          list.push({ key: k, label: labelMap[k] || k })
+          seen.add(k)
         }
       })
       this.userOptions = list

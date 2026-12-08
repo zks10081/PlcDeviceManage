@@ -1,7 +1,7 @@
 {
   "name": "PLCDevice",
   "version": "3.9.1",
-  "description": "PLC设备管理系统",
+  "description": "自动化设备管理系统",
   "author": "device",
   "license": "MIT",
   "scripts": {

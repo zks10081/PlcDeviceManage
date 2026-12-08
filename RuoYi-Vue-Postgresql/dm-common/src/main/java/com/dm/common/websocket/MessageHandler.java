@@ -1,5 +1,6 @@
 package com.dm.common.websocket;
 
+import com.dm.common.websocket.vo.WebSocketMessage;
 import com.google.gson.Gson;
 import com.dm.common.websocket.vo.WebSocketCode;
 import lombok.NonNull;

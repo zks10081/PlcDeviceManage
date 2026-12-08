@@ -76,6 +76,7 @@ public class DmUserController extends BaseController {
             Boolean b = dmUserService.syncUserData();
             return toAjax(b);
         } catch (Exception e) {
+            e.printStackTrace();
             return AjaxResult.error("同步失败：" + e.getMessage());
         }
     }

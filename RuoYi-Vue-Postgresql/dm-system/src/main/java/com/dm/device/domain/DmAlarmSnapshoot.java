@@ -69,6 +69,8 @@ public class DmAlarmSnapshoot extends DeviceBaseEntity
 
     /** 快照编号 */
     private String snapshootNo;
+    /** 备注 */
+    private String remark;
 
 
 }

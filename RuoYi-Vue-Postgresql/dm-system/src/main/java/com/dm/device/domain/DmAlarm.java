@@ -88,6 +88,12 @@ public class DmAlarm extends DeviceBaseEntity
     @TableField(exist = false)
     private Date temp2;
 
+    /** 查看状态 */
+    private String createBy;
+
+    /** 处理人 */
+    private String UpdateBy;
+
     public void setId(Long id)
     {
         this.id = id;

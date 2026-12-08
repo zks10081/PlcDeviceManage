@@ -58,7 +58,7 @@
       <!-- 右侧登录卡片 -->
       <div class="login-card">
         <h3 class="card-title">管理员登录</h3>
-        <p class="card-subtitle">PLC设备管理后台系统</p>
+        <p class="card-subtitle">自动化设备管理后台系统</p>
         <div class="card-underline"></div>
 
         <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="card-form">
@@ -155,8 +155,8 @@ export default {
       footerContent: defaultSettings.footerContent,
       codeUrl: "",
       loginForm: {
-        username: "admin",
-        password: "admin123",
+        username: "",
+        password: "",
         rememberMe: false,
         code: "",
         uuid: ""
